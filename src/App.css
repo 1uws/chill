@@ -1,0 +1,170 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0f1115;
+  color: #e6e6e6;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #1a1d24;
+  border-bottom: 1px solid #2a2e38;
+}
+
+.toolbar button {
+  background: #242833;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+.toolbar button:hover:not(:disabled) {
+  background: #2f3542;
+}
+
+.toolbar button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.word {
+  font-size: clamp(64px, 18vw, 220px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  word-break: break-word;
+  max-width: 95vw;
+  color: #ffffff;
+}
+
+.word.punct {
+  color: #ffcf5c;
+}
+
+.word.space {
+  color: #4a5060;
+}
+
+.word.newline {
+  color: #6aa0ff;
+  font-size: clamp(40px, 12vw, 140px);
+}
+
+.word.empty {
+  color: #4a5060;
+}
+
+.progress {
+  margin-top: 24px;
+  color: #7a8296;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.dialog {
+  background: #1a1d24;
+  border: 1px solid #3a3f4b;
+  border-radius: 12px;
+  padding: 22px;
+  width: min(600px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.dialog textarea {
+  width: 100%;
+  resize: vertical;
+  background: #0f1115;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  min-height: 220px;
+}
+
+.dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.dialog input {
+  background: #0f1115;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dialog-actions button {
+  background: #242833;
+  color: #e6e6e6;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.dialog-actions button:hover {
+  background: #2f3542;
+}
